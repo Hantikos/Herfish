@@ -3,111 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Herfish — ИИ-ассистент нового поколения</title>
-  <meta name="description" content="Herfish — быстрый ИИ-ассистент с переливающимся интерфейсом в стиле Google. Работает прямо в браузере, без установки.">
+  <title>Herfish — ИИ, который живёт в вашем браузере</title>
+  <meta name="description" content="Herfish — настоящая языковая модель Qwen, запущенная локально в браузере. Без ключей, без лимитов, без отправки данных.">
+  <meta name="theme-color" content="#06060a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234285F4'/%3E%3Cstop offset='.5' stop-color='%23EA4335'/%3E%3Cstop offset='1' stop-color='%2334A853'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='42' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="bg-orbs" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4285f4"/>
+        <stop offset=".5" stop-color="#a142f4"/>
+        <stop offset="1" stop-color="#34a853"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="bg" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
     <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+    <div class="grain"></div>
   </div>
 
-  <header class="nav" id="nav">
-    <a class="logo" href="#top">
-      <span class="logo-dot"></span>
-      Herfish
-    </a>
-    <nav class="nav-links">
-      <a href="#features">Возможности</a>
-      <a href="#how">Как это работает</a>
-      <a href="#demo">Демо</a>
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollBar"></div></div>
+
+  <header class="nav-wrap">
+    <nav class="nav glass" id="nav">
+      <a class="logo" href="#top"><span class="logo-dot"></span>Herfish</a>
+      <div class="nav-links">
+        <a href="#chat">ИИ-чат</a>
+        <a href="#features">Возможности</a>
+      </div>
+      <a class="btn btn-primary btn-small" href="#chat">Открыть чат</a>
     </nav>
-    <a class="btn btn-primary btn-small" href="#demo">Попробовать</a>
   </header>
 
   <main id="top">
     <section class="hero">
-      <span class="badge reveal">✦ Работает из коробки — ничего не нужно устанавливать</span>
-      <h1 class="reveal">Встречайте <span class="gradient-text">Herfish</span></h1>
-      <p class="subtitle reveal">Быстрый ИИ-ассистент нового поколения с переливающимся интерфейсом в стиле Google. Работает прямо в вашем браузере.</p>
+      <span class="badge reveal">✦ Настоящая нейросеть — прямо в вашем браузере</span>
+      <h1 class="reveal">ИИ, который живёт<br><span class="gradient-text">внутри вас</span></h1>
+      <p class="subtitle reveal">Herfish запускает языковую модель Qwen локально на вашем устройстве. Никаких ключей, лимитов и отправки данных на серверы.</p>
       <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#demo">Попробовать бесплатно</a>
-        <a class="btn btn-ghost" href="#how">Как это работает</a>
+        <a class="btn btn-primary" href="#chat">Начать общение</a>
+        <a class="btn btn-ghost" href="#features">Как это работает</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-value gradient-text">0</span><span class="stat-label">API-ключей</span></div>
+        <div class="stat"><span class="stat-value gradient-text">100%</span><span class="stat-label">на вашем устройстве</span></div>
+        <div class="stat"><span class="stat-value gradient-text">~500 МБ</span><span class="stat-label">скачивается один раз</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="chat">
+      <h2 class="reveal">Поговорите с Herfish</h2>
+      <p class="section-subtitle reveal">Qwen2.5-0.5B-Instruct выполняется локально через WebGPU</p>
+
+      <div class="chat reveal" id="chatCard">
+        <div class="chat-header">
+          <div class="chat-title">
+            <span class="status-dot" id="statusDot"></span>
+            Herfish AI
+            <span class="model-name">Qwen2.5-0.5B</span>
+          </div>
+          <button class="icon-btn" id="clearChat" type="button" title="Очистить чат" aria-label="Очистить чат" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+
+        <div class="chat-status" id="chatStatus">
+          <div id="statusIdle">
+            <p class="status-text">Модель весит около 500 МБ и скачивается <b>один раз</b>. Дальше Herfish работает офлайн, а ваши вопросы никуда не отправляются.</p>
+            <button class="btn btn-primary" id="loadModelBtn" type="button">Запустить ИИ</button>
+            <p class="status-hint" id="webgpuHint" hidden>Для запуска нужен браузер с поддержкой WebGPU — например, Chrome или Edge.</p>
+          </div>
+          <div id="statusLoading" hidden>
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <p class="status-text" id="progressText">Загрузка модели… 0%</p>
+          </div>
+          <div id="statusError" hidden>
+            <p class="status-text" id="statusErrorText"></p>
+            <button class="btn btn-ghost" id="retryLoadBtn" type="button">Попробовать снова</button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" hidden></div>
+
+        <div class="chat-suggestions" id="suggestions" hidden>
+          <button class="chip" type="button" data-prompt="Привет! Как ты устроен?">Как ты устроен?</button>
+          <button class="chip" type="button" data-prompt="Придумай идею для небольшого стартапа">Идея для стартапа</button>
+          <button class="chip" type="button" data-prompt="Объясни простыми словами, что такое квантовый компьютер">Что такое квантовый компьютер?</button>
+        </div>
+
+        <form class="chat-input" id="chatForm">
+          <textarea id="chatInput" rows="1" placeholder="Загрузите модель, чтобы начать…" disabled aria-label="Сообщение"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit" disabled aria-label="Отправить">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          </button>
+        </form>
+        <p class="chat-note">Модель выполняется на вашем устройстве. Данные не покидают браузер.</p>
       </div>
     </section>
 
     <section class="section" id="features">
-      <h2 class="reveal">Возможности</h2>
-      <p class="section-subtitle reveal">Всё, что нужно от современного ИИ — без компромиссов</p>
+      <h2 class="reveal">Почему Herfish</h2>
+      <p class="section-subtitle reveal">Настоящий ИИ без компромиссов по приватности</p>
       <div class="cards">
         <article class="card reveal">
-          <div class="card-icon">⚡</div>
-          <h3>Мгновенные ответы</h3>
-          <p>Herfish обрабатывает запросы за доли секунды — без очередей и ожидания.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon">🔒</div>
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           <h3>Полная приватность</h3>
-          <p>Демо работает локально: ваши вопросы никуда не отправляются и не сохраняются.</p>
+          <p>Все вычисления происходят на вашем устройстве. Вопросы и ответы никуда не отправляются.</p>
         </article>
         <article class="card reveal">
-          <div class="card-icon">🌐</div>
-          <h3>Работает офлайн</h3>
-          <p>Ни одного внешнего запроса, ни одной зависимости — просто откройте страницу.</p>
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/></svg>
+          <h3>Ноль ключей и лимитов</h3>
+          <p>Никаких API-ключей, регистраций и ограничений по частоте запросов — просто откройте и спросите.</p>
         </article>
         <article class="card reveal">
-          <div class="card-icon">🎨</div>
-          <h3>Переливающийся дизайн</h3>
-          <p>Тёмная тема в стиле Google с плавно переливающимися фирменными градиентами.</p>
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          <h3>Офлайн после загрузки</h3>
+          <p>Модель кэшируется в браузере. После первого скачивания Herfish работает без интернета.</p>
         </article>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <h2 class="reveal">Как это работает</h2>
-      <p class="section-subtitle reveal">Три шага до первого ответа</p>
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="step-number gradient-text">1</span>
-          <div>
-            <h3>Откройте страницу</h3>
-            <p>Откройте <code>index.html</code> в любом современном браузере — сборка не нужна.</p>
-          </div>
-        </li>
-        <li class="step reveal">
-          <span class="step-number gradient-text">2</span>
-          <div>
-            <h3>Задайте вопрос</h3>
-            <p>Введите любой запрос в поле демо ниже — например, «кто ты?».</p>
-          </div>
-        </li>
-        <li class="step reveal">
-          <span class="step-number gradient-text">3</span>
-          <div>
-            <h3>Получите ответ</h3>
-            <p>Herfish ответит мгновенно, полностью оставаясь в вашем браузере.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section" id="demo">
-      <h2 class="reveal">Попробуйте прямо сейчас</h2>
-      <p class="section-subtitle reveal">Локальное демо — данные не покидают ваш браузер</p>
-      <div class="demo-box reveal">
-        <form id="demo-form">
-          <input id="demo-input" type="text" placeholder="Спросите что-нибудь, например «кто ты?»" autocomplete="off" aria-label="Ваш вопрос">
-          <button class="btn btn-primary" type="submit">Спросить</button>
-        </form>
-        <div class="demo-response" id="demo-response" hidden>
-          <div class="thinking" id="demo-thinking">Herfish думает<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
-          <p class="answer" id="demo-answer" hidden></p>
-        </div>
-        <p class="demo-note">Это демонстрация: ответы подобраны заранее и генерируются прямо в браузере.</p>
+        <article class="card reveal">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          <h3>WebGPU-ускорение</h3>
+          <p>Нейросеть использует видеокарту вашего устройства — ответы приходят за секунды.</p>
+        </article>
       </div>
     </section>
   </main>
@@ -116,6 +143,41 @@
     <p>© <span id="year">2026</span> Herfish. Сделано с ♥ и переливающимися градиентами.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const nav = document.getElementById('nav');
+    const scrollBar = document.getElementById('scrollBar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    window.herfishAIUnavailable = function (message) {
+      const idle = document.getElementById('statusIdle');
+      const loading = document.getElementById('statusLoading');
+      if (idle) idle.hidden = true;
+      if (loading) loading.hidden = true;
+      const error = document.getElementById('statusError');
+      const errorText = document.getElementById('statusErrorText');
+      if (error && errorText) {
+        errorText.textContent = message;
+        error.hidden = false;
+      }
+      document.getElementById('retryLoadBtn').hidden = true;
+    };
+  </script>
+  <script type="module" src="script.js" onerror="window.herfishAIUnavailable('Не удалось загрузить модуль ИИ. Проверьте интернет-соединение и обновите страницу.')"></script>
 </body>
 </html>
